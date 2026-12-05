@@ -1,0 +1,40 @@
+
+name: Java Spring Boot CI
+
+on:
+  push:
+    branches:
+      - main
+      - feature/spring-boot-api
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: Build Spring Boot Application
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Build application
+        working-directory: apps/devops-api
+        run: mvn -B clean package
+
+      - name: Upload JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: devops-api-jar
+          path: apps/devops-api/target/*.jar
+          retention-days: 5
+
+
